@@ -91,11 +91,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: flex; align-items: center; justify-content: space-between;
 }
 .nav-logo {
-  font-family: var(--serif);
-  font-size: 28px; font-weight: 600;
-  color: var(--gold);
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 24px; font-weight: 700;
+  color: #ffffff;
   letter-spacing: -0.5px;
 }
+.nav-logo img { width: 34px; height: 34px; border-radius: 8px; display: block; }
 .nav-links { display: flex; align-items: center; gap: 36px; }
 .nav-link {
   font-size: 14px; font-weight: 500;
@@ -791,7 +793,7 @@ fieldset.field legend { padding: 0; }
   gap: 40px;
   margin-bottom: 48px;
 }
-.footer-brand .nav-logo { font-size: 30px; margin-bottom: 16px; display: inline-block; }
+.footer-brand .nav-logo { font-size: 30px; margin-bottom: 16px; display: inline-flex; }
 .footer-brand p {
   font-size: 14px;
   color: rgba(255,255,255,0.5);
@@ -1516,7 +1518,7 @@ body.stand-mode .tes-form button[type=submit] { font-size: 20px; padding: 18px; 
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo" data-link>SkillGrow</a>
+    <a href="/" class="nav-logo" data-link><img src="/img/brand/skillgrow-icon.png" alt="" width="34" height="34">SkillGrow</a>
 
     <button class="nav-hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -1561,7 +1563,7 @@ body.stand-mode .tes-form button[type=submit] { font-size: 20px; padding: 18px; 
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="nav-logo" data-link>SkillGrow</a>
+        <a href="/" class="nav-logo" data-link><img src="/img/brand/skillgrow-icon.png" alt="" width="34" height="34">SkillGrow</a>
         <p>The world's first fully integrated 0–25 SEND platform. Built in Bedford, England, by people who have worked with SEN children. <a href="/about" class="footer-zero25" data-link>What does 0–25 mean?</a></p>
       </div>
       <div class="footer-col">
