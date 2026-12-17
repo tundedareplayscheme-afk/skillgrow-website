@@ -113,9 +113,9 @@ const META = {
   },  pricing: {
     path: '/pricing',
     title: 'Pricing — SkillGrow',
-    description: 'SkillGrow pricing: DARE SEN OS from £3,500/yr, DARE Mainstream from £2,400/yr, Trust Portal from £12,000/yr. No setup fees and no per-user charges, ever.',
-    ogTitle: 'SkillGrow pricing — transparent, no surprises',
-    ogDescription: 'Annual licences tiered by school size, with 25% off for three years for schools joining before April 2027. The Parent Portal is always free.',
+    description: 'SkillGrow pricing: one annual licence per school, tiered by size. No setup fees and no per-user charges. Book a demo for a quote.',
+    ogTitle: 'SkillGrow pricing — simple annual licences',
+    ogDescription: 'One annual licence per school, tiered by size. Book a demo for a quote. The Parent Portal is always free.',
   },
   faq: {
     path: '/faq',
@@ -307,10 +307,11 @@ function metaForPost(post) {
    search description quotes the lowest price per product from the same rows. When HQ cannot
    be reached fetchPricing() logs it, the page keeps its built-in prices and META's description,
    and the cache is short so the site recovers within a minute. */
-const PRICED_PAGES = new Set(['pricing', 'sen', 'mainstream', 'trust', 'staff-pwa']);
+/* 17 Dec 2026 (CEO): prices are no longer shown on the public site, so no page reads HQ prices. */
+const PRICED_PAGES = new Set([]);
 const DESCRIPTION_PRODUCTS = [['dare sen', 'DARE SEN OS'], ['dare mainstream', 'DARE Mainstream'], ['trust portal', 'Trust Portal']];
 
-/* "from £3,500/yr" per product: its first tier's price, else its range; the first £ amount in it. */
+/* "from <price>/yr" per product (unused while PRICED_PAGES is empty): its first tier's price, else its range; the first £ amount in it. */
 function pricingDescription(products) {
   const parts = [];
   for (const [key, label] of DESCRIPTION_PRODUCTS) {

@@ -1621,7 +1621,7 @@ body.stand-mode .tes-form button[type=submit] { font-size: 20px; padding: 18px; 
 <script>
 /* ─── Page templates ────────────────────── */
 /* Shared pricing footnote — DARE SEN and DARE Mainstream tier identically. */
-const TIER_NOTE = 'Tiered by pupil count. Early-adopter programme: <strong>25% off for three years</strong>.';
+const TIER_NOTE = 'One annual licence per school, tiered by size. Prices are agreed with each school: <a href="/book" data-link>book a demo</a> for a quote.';
 
 /* ─── Prices: HQ's Settings → Pricing is the ONLY source (Tunde, 20 Oct 2026) ───
    Never hand-edit a price on this site: change it in HQ. api/page.js puts HQ's rows in
@@ -1630,8 +1630,9 @@ const TIER_NOTE = 'Tiered by pupil count. Early-adopter programme: <strong>25% o
    each product page's pricing.price / unit) are the FALLBACK, shown only while HQ cannot be
    reached; the server logs every time that happens. HQ rows are matched by product name. */
 const HQ_PRICE_ROW = { sen: 'dare sen', mainstream: 'dare mainstream', trust: 'trust portal', 'staff-pwa': 'staff pwa' };
-let hqPricing = Array.isArray(window.__SG_PRICING) && window.__SG_PRICING.length ? window.__SG_PRICING : null;
-let pricingRequested = !!hqPricing;
+/* 17 Dec 2026 (CEO): prices are no longer shown on the public site. HQ prices are never read here. */
+let hqPricing = null;
+let pricingRequested = true;
 const hqPriceRow = (id) => (hqPricing && HQ_PRICE_ROW[id])
   ? hqPricing.find(r => String(r.product || '').trim().toLowerCase() === HQ_PRICE_ROW[id]) || null
   : null;
@@ -1646,7 +1647,7 @@ function planTiers(p) {
 const tierItems = (p) => planTiers(p).map(([band, price]) =>
   `<li><span>${band}</span><strong>${price}${/^£/.test(price) && !price.includes('/') ? '<small>/yr</small>' : ''}</strong></li>`).join('');
 
-/* A product page's price line: HQ "£3,500 – 8,500 / yr" + "per special school" → "£3,500 – 8,500" + "per year · per special school". */
+/* A product page's price line (HQ rows are no longer read: see loadPricing). */
 function productPrice(pricing) {
   const row = hqPriceRow(pricing.id);
   if (!row) return { price: pricing.price, unit: pricing.unit };
@@ -1658,6 +1659,7 @@ function productPrice(pricing) {
 /* Fetched once per visit; an open priced page is updated in place (no re-render, no scroll jump).
    On any failure the built-in prices simply stay (the server has already logged why). */
 async function loadPricing() {
+  return; // prices are not shown on the public site (CEO 17 Dec 2026)
   if (pricingRequested) return;
   pricingRequested = true;
   try {
@@ -1681,13 +1683,13 @@ async function loadPricing() {
 /* ─── /pricing — one card per product ──────── */
 const PLANS = [
   { id: 'sen', audience: 'Special schools', name: 'DARE SEN OS',
-    tiers: [['Up to 50 pupils', '£3,500'], ['51–100 pupils', '£5,500'], ['101–200 pupils', '£7,500'], ['201+ pupils', '£8,500']],
+    tiers: [['Annual licence, tiered by pupils on roll', 'On request']],
     includes: ['All 29+ apps', 'Every role', 'Trust Portal connection', 'Parent Portal (free for families)', 'Staff PWA'] },
   { id: 'mainstream', audience: 'Mainstream schools', name: 'DARE Mainstream',
-    tiers: [['Up to 100 on SEN register', '£2,400'], ['101–200 on SEN register', '£3,200'], ['201+ on SEN register', '£4,500']],
+    tiers: [['Annual licence, tiered by SEN register size', 'On request']],
     includes: ['Graduated approach', 'ISP builder', 'EHCP evidence', 'Parent Portal (free)', 'Staff PWA'] },
   { id: 'trust', audience: 'Multi-academy trusts', name: 'Trust Portal',
-    tiers: [['Up to 3 schools', '£12,000'], ['4–10 schools', '£18,000'], ['11+ schools', 'Contact us']],
+    tiers: [['One licence per trust, by number of schools', 'On request']],
     includes: ['Cross-school safeguarding', 'KPI dashboard', 'Governance', 'Attendance rollup'] },
 ];
 
@@ -1696,7 +1698,7 @@ const PLANS = [
 const FAQ = [
   { heading: 'Pricing & contracts', items: [
     ['How is pricing calculated?',
-      '<p>Each school pays one annual licence, tiered by size. DARE SEN OS is tiered by the number of pupils on roll; DARE Mainstream by the number of pupils on your SEN register. The Trust Portal is priced per trust, by the number of schools in it. The full table is on our <a href="/pricing" data-link>pricing page</a>.</p><p>There are no per-user charges — every member of staff and every family is included.</p>'],
+      '<p>Each school pays one annual licence, tiered by size. DARE SEN OS is tiered by the number of pupils on roll; DARE Mainstream by the number of pupils on your SEN register. The Trust Portal is priced per trust, by the number of schools in it. Prices are agreed with each school: <a href="/book" data-link>book a demo</a> for a quote.</p><p>There are no per-user charges — every member of staff and every family is included.</p>'],
     ['Are there setup fees?',
       '<p>No. There are no setup fees, no onboarding fees and no per-user charges. The annual licence is the whole price.</p>'],
     ['What&rsquo;s included in the price?',
@@ -1704,7 +1706,7 @@ const FAQ = [
     ['Can I cancel?',
       '<p>Yes. You can cancel with 30 days&rsquo; notice.</p>'],
     ['How are trusts priced?',
-      '<p>The Trust Portal is one licence per trust, priced by how many schools the trust has: see the Trust Portal bands on our <a href="/pricing" data-link>pricing page</a>. For trusts of 11 or more schools, <a href="/contact" data-link>contact us</a>.</p><p>Schools joining before April 2027 also receive our early-adopter discount of 25% for their first three years.</p>'],
+      '<p>The Trust Portal is one licence per trust, priced by how many schools the trust has. <a href="/contact" data-link>Contact us</a> for a quote.</p>'],
     ['Is VAT included?',
       '<p>No. All prices exclude VAT.</p>'],
   ]},
@@ -2535,7 +2537,7 @@ const pages = {
       { icon: 'target', title: 'EHCP evidence, gathered as you go', body: 'Outcomes and provision sit underneath every interaction, so the evidence for the annual review is a by-product of the work rather than a second job.' },
       { icon: 'timeline', title: 'One timeline per child', body: 'Medical, behaviour, therapy, communication, attendance, safeguarding — a single chronology, visible only to the people entitled to see each part of it.' },
     ],
-    pricing: { id: 'sen', headingA: 'Transparent,', headingB: 'tiered, no surprises.', price: '£3,500 – 8,500', unit: 'per year · per special school', note: TIER_NOTE },
+    pricing: { id: 'sen', headingA: 'Transparent,', headingB: 'tiered, no surprises.', price: 'On request', unit: 'annual licence · per special school', note: TIER_NOTE },
     cta: { titleA: 'See it with', titleB: 'your own safeguarding chain.', body: 'Thirty minutes, your real workflows, your escalation routes. No slides.' },
   }),
 
@@ -2595,7 +2597,7 @@ const pages = {
       { icon: 'map', title: 'Provision mapping that costs itself', body: 'Drag-and-drop interventions with automatic costings and a clean audit trail from assessment to outcome, ready for the LA and the finance committee alike.' },
       { icon: 'users', title: 'Parents in the plan, not after it', body: 'ISPs are developed with parents by design. Live portal access means families see provision and progress, and respond before the meeting rather than during it.' },
     ],
-    pricing: { id: 'mainstream', headingA: 'Transparent,', headingB: 'tiered, no surprises.', price: '£2,400 – 4,500', unit: 'per year · per mainstream school', note: TIER_NOTE },
+    pricing: { id: 'mainstream', headingA: 'Transparent,', headingB: 'tiered, no surprises.', price: 'On request', unit: 'annual licence · per mainstream school', note: TIER_NOTE },
     cta: { titleA: 'Three years sounds like a lot.', titleB: 'It is four review cycles.', body: 'Thirty minutes on what ISP readiness actually requires, against your current register.' },
   }),
 
@@ -2726,7 +2728,7 @@ const pages = {
       { icon: 'lock', title: 'Governance built in', body: 'Role-based access, full audit trails, and statutory reporting shaped around how trust leaders already work — not a separate compliance exercise bolted on.' },
       { icon: 'chart', title: 'Comparative outcomes', body: 'Benchmark provision and progress across schools — not to rank them, but to find what is working in one place and move it to the others.' },
     ],
-    pricing: { id: 'trust', headingA: 'One licence,', headingB: 'whole trust.', price: '£12,000+', unit: 'per year · per MAT', note: 'Priced at MAT level across every school in the trust, by the number of schools. Trusts of 11 or more schools: contact us.' },
+    pricing: { id: 'trust', headingA: 'One licence,', headingB: 'whole trust.', price: 'On request', unit: 'annual licence · per MAT', note: 'Priced at MAT level across every school in the trust, by the number of schools. <a href="/contact" data-link>Contact us</a> for a quote.' },
     cta: { titleA: 'See your trust', titleB: 'in one view.', body: 'Thirty minutes with your structure, your schools, and the reporting your board actually asks for.' },
   }),
 
@@ -3062,8 +3064,8 @@ const pages = {
       <div class="container">
         <div class="reveal">
           <span class="hero-eyebrow">Pricing</span>
-          <h1 class="hero-h1">Transparent pricing. <span class="gold">No surprises.</span></h1>
-          <p class="hero-sub">Early adopter pricing — 25% off for your first 3 years.</p>
+          <h1 class="hero-h1">Simple annual licences. <span class="gold">No surprises.</span></h1>
+          <p class="hero-sub">One licence per school, tiered by size. Book a demo for a quote.</p>
         </div>
       </div>
     </section>
@@ -3095,9 +3097,7 @@ const pages = {
         </div>
 
         <div class="plans-terms reveal">
-          <div class="early-badge"><strong>Early adopter: 25% off for 3 years</strong> — available to schools joining before April 2027</div>
-          <p>All prices exclude VAT.</p>
-          <p>No setup fees. No per-user charges. Cancel with 30 days notice.</p>
+                    <p>No setup fees. No per-user charges. Cancel with 30 days notice.</p>
           <a href="/book" class="btn btn-gold btn-lg" data-link>Book a Demo →</a>
           ${ctaAlt('light')}
           <p class="plans-faq">Questions? Read the <a href="/faq" data-link>FAQ</a>.</p>
