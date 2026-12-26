@@ -4,7 +4,7 @@
  * browser ever shows or calls an HQ address. This function calls HQ's booking API
  * server-to-server (api/_lib/hq.js) and returns only what the page needs.
  *
- * ?host=tunde|rubab|kajal (default tunde) picks whose calendar; any other host is a 404.
+ * ?host=tunde|kajal (default tunde) picks whose calendar; any other host is a 404.
  *
  *   GET  → { host: { name, title, bio }, config: { durationMins, timezone, title, description },
  *            days: [{ date, weekday, label, slots: [{ time, label }] }] }
