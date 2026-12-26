@@ -180,13 +180,6 @@ const META = {
     ogTitle: 'SkillGrow at the Tes SEND Show 2026',
     ogDescription: 'Leave your details and we will arrange a demo of DARE for your school or trust.',
   },
-  'book/rubab': {
-    path: '/book/rubab',
-    title: 'Book a Demo with Rubab Sherali — SkillGrow',
-    description: 'Book a 30-minute live demonstration of DARE with Rubab Sherali, Business Development Manager at SkillGrow.',
-    ogTitle: 'Book a demo of DARE with Rubab Sherali',
-    ogDescription: 'Thirty minutes on a video call — choose a time and we will send the meeting link.',
-  },
   'book/kajal': {
     path: '/book/kajal',
     title: 'Book a Demo with Kajal Patel — SkillGrow',

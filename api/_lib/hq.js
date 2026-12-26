@@ -65,7 +65,7 @@ async function fetchPost(slug) {
    env, is sent so HQ can refuse anyone but the website. */
 const HQ_BOOK_API = 'https://hq.skillgrow.co.uk/api/book';
 /* Each HQ host with a booking page; '' (plain /book) is Tunde. */
-const BOOK_HOSTS = ['tunde', 'rubab', 'kajal'];
+const BOOK_HOSTS = ['tunde', 'kajal'];
 const BOOK_TIMEOUT_MS = 25000;   // a booking creates a calendar event and sends two emails
 
 async function hqBook(method, { query = '', body, bookerIp } = {}) {

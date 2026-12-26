@@ -1772,19 +1772,17 @@ const ZERO25_PARAS = [
   'SkillGrow currently serves the school and trust years of that journey — from early identification in mainstream and specialist settings, through EHCP, transition planning, and post-16 pathways. Our platform is designed from the ground up to extend across the full 0–25 continuum as we grow, with each new product building on the connected foundation we&rsquo;ve established.',
   'We believe every child deserves one connected journey — not a series of handoffs between disconnected systems.',
 ];
-/* Team page. These four always appear, with initials, exactly as written here.
+/* Team page. These three always appear, with initials, exactly as written here.
    Photos, titles and bios come from HQ for whoever has switched on "Show my photo and
    profile on the public website" there (CEO 2026-10-05): loadTeam() fetches this site's
    /api/team (server-side to HQ — no HQ address in the browser). An opted-in person with
    the same name as a card below takes that card over; anyone else who opts in is added
-   after these four. Nobody else from HQ appears unless they have opted in. */
+   after these three. Nobody else from HQ appears unless they have opted in. */
 const TEAM = [
   { name: 'Tunde Alabi', role: 'Founder & CEO',
     bio: "21 years working directly with children with SEND. Tunde built SkillGrow because the platform he needed didn't exist. He leads product, strategy, and every early adopter relationship personally." },
   { name: 'Hansa Tunde-Alabi', role: 'COO',
     bio: 'Hansa oversees operations across the SkillGrow Employer Group, ensuring every school we work with receives the highest standard of support.' },
-  { name: 'Rubab Sherali', role: 'Business Development Manager',
-    bio: 'Rubab works with schools and trusts across the UK, helping them discover how SkillGrow can transform their SEND provision.' },
   { name: 'Kajal Patel', role: 'Business Development Manager',
     bio: 'Kajal supports school leaders and SENCOs in finding the right SkillGrow solution for their setting.' },
 ];
@@ -4287,7 +4285,6 @@ const routes = {
   'who-we-work-with': 'who-we-work-with',
   'book': 'book',
   'tes': 'tes',
-  'book/rubab': 'book',
   'book/kajal': 'book',
   'safeguarding': 'safeguarding',
   'isp': 'isp',
@@ -4659,8 +4656,8 @@ const BOOK_SETTING_TYPES = [
   ['holiday_scheme', 'Holiday scheme / club'], ['charity_family', 'Charity / family service'],
   ['local_authority', 'Local authority'], ['other', 'Other'],
 ];
-/* /book is Tunde; /book/rubab and /book/kajal book with that colleague. */
-function bookHost() { const m = window.location.pathname.match(/^\/book\/(rubab|kajal)\/?$/); return m ? m[1] : 'tunde'; }
+/* /book is Tunde; /book/kajal books with Kajal. */
+function bookHost() { const m = window.location.pathname.match(/^\/book\/(kajal)\/?$/); return m ? m[1] : 'tunde'; }
 const BOOK_ERROR = 'Something went wrong — please email <a href="mailto:hello@skillgrow.co.uk">hello@skillgrow.co.uk</a> and we will arrange a time.';
 function bookStatus(html) { const el = document.getElementById('book-status'); if (el) { el.innerHTML = html; el.hidden = !html; } }
 async function loadBooking() {

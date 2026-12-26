@@ -20,6 +20,18 @@
       "maxDuration": 10
     }
   },
+  "redirects": [
+    {
+      "source": "/book/rubab",
+      "destination": "/book",
+      "permanent": false
+    },
+    {
+      "source": "/book/rubab/",
+      "destination": "/book",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/team-photo/:id.webp",
@@ -34,11 +46,11 @@
       "destination": "/api/page?page=:page"
     },
     {
-      "source": "/book/:host(rubab|kajal)",
+      "source": "/book/:host(kajal)",
       "destination": "/api/page?page=book/:host"
     },
     {
-      "source": "/book/:host(rubab|kajal)/",
+      "source": "/book/:host(kajal)/",
       "destination": "/api/page?page=book/:host"
     },
     {
